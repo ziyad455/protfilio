@@ -125,6 +125,30 @@ export const tamazightProject: TamazightFeaturedProject = {
     },
 };
 
+export interface DoubtformFeaturedProject {
+    slug: string;
+    title: string;
+    eyebrow: string;
+    summary: string;
+    role: string;
+    technologies: string[];
+    coverImage: string;
+    coverAlt: string;
+    liveUrl: string;
+}
+
+export const doubtformProject: DoubtformFeaturedProject = {
+    slug: 'doubtform',
+    title: 'Doubtform',
+    eyebrow: 'E-commerce / Online Store',
+    summary: 'An online T-shirt store built on Fourthwall, centered around the idea of giving thought a form. The storefront presents a curated collection of apparel exploring themes of philosophy, art, and technology — with clean product presentation, a minimalist brand identity, and a seamless shopping experience.',
+    role: 'Brand identity, product curation, and e-commerce storefront setup.',
+    technologies: ['Fourthwall', 'React', 'E-commerce'],
+    coverImage: '/assets/projects/doubtform-cover.png',
+    coverAlt: 'DOUBTFORM. online store hero — What makes you, you? Philosophy · Art · Technology',
+    liveUrl: 'https://doubtform-shop.fourthwall.com/',
+};
+
 export const sophiaProject: SophiaFeaturedProject = {
     title: 'Sophia',
     tagline: 'A place beyond the noise.',

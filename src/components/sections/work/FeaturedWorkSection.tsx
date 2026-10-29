@@ -7,8 +7,9 @@ import { FeaturedProjectCard } from '../../cards/FeaturedProjectCard';
 import { TamazightFeaturedCard } from '../../cards/TamazightFeaturedCard';
 import { SophiaFeaturedProject } from '../../cards/SophiaFeaturedProject';
 import { DiffShowFeaturedCard } from '../../cards/DiffShowFeaturedCard';
+import { DoubtformFeaturedCard } from '../../cards/DoubtformFeaturedCard';
 import { WorkCard } from '../../cards/WorkCard';
-import { nexusProject, sophiaProject, tamazightProject, whatsappAutomationProject } from '../../../data/featuredWork';
+import { nexusProject, sophiaProject, tamazightProject, whatsappAutomationProject, doubtformProject } from '../../../data/featuredWork';
 import projectsData from '../../../data/projects.json';
 
 interface FeaturedWorkSectionProps {
@@ -46,6 +47,7 @@ export const FeaturedWorkSection = ({
                     <FeaturedProjectCard project={nexusProject} index={0} />
                     <FeaturedProjectCard project={whatsappAutomationProject} index={1} />
                     <TamazightFeaturedCard project={tamazightProject} />
+                    <DoubtformFeaturedCard project={doubtformProject} />
                     <SophiaFeaturedProject project={sophiaProject} />
                     {diffShowProject && <DiffShowFeaturedCard project={diffShowProject} />}
                 </div>
