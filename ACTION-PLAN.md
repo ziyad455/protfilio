@@ -7,7 +7,6 @@
 
 ## High
 
-- Update the portfolio hyperlink in the editable CV source to `https://ziyadtber.netlify.app/`, re-export the PDF, and replace `src/assets/cv_en (1).pdf.pdf`.
 - If the old Netlify site is still controllable, configure a site-level permanent redirect from `ziyadprotfilo.netlify.app` to the new homepage.
 - Submit the deployed sitemap in Google Search Console and Bing Webmaster Tools, then request indexing for the homepage and key case studies.
 

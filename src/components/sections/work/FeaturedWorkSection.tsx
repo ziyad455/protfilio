@@ -5,57 +5,75 @@ import { WorkCard } from '../../cards/WorkCard';
 import { doubtformProject, nexusProject, sophiaProject, tamazightProject, whatsappAutomationProject } from '../../../data/featuredWork';
 import projectsData from '../../../data/projects.json';
 
-const selectedWork = [nexusProject, whatsappAutomationProject, tamazightProject];
-const archive = [
-    { title: sophiaProject.title, slug: 'sophia', summary: 'A private reading companion for highlights, notes, and reflection.' },
-    { title: doubtformProject.title, slug: doubtformProject.slug, summary: 'An independent storefront for designs about philosophy, art, and technology.', external: doubtformProject.liveUrl },
+const selectedWork = [nexusProject, whatsappAutomationProject, tamazightProject].map((project) => ({
+    slug: project.slug,
+    title: project.title,
+    eyebrow: project.eyebrow,
+    summary: project.summary,
+    role: project.role,
+    frameClassName: '',
+    image: 'images' in project ? project.images[0] : { src: project.coverImage, alt: project.coverAlt },
+}));
+
+const workPageHighlights = [
+    {
+        slug: 'sophia',
+        title: sophiaProject.title,
+        eyebrow: sophiaProject.status,
+        summary: sophiaProject.summary,
+        role: sophiaProject.role,
+        frameClassName: 'project-plate--sophia',
+        image: { src: sophiaProject.logo, alt: 'Sophia reading companion artwork showing a reader above an open book' },
+    },
+    {
+        slug: doubtformProject.slug,
+        title: doubtformProject.title,
+        eyebrow: doubtformProject.eyebrow,
+        summary: doubtformProject.summary,
+        role: doubtformProject.role,
+        frameClassName: 'project-plate--doubtform',
+        image: { src: doubtformProject.coverImage, alt: doubtformProject.coverAlt },
+        externalUrl: doubtformProject.liveUrl,
+    },
 ];
+
 const otherProjects = projectsData.filter(({ slug }) => !['whatsapp-automation-platform', 'project-3'].includes(slug));
 
 export const FeaturedWorkSection = ({ showArchive = false }: { showArchive?: boolean }) => {
     const Heading = showArchive ? 'h1' : 'h2';
+    const projects = showArchive ? [...workPageHighlights, ...selectedWork] : selectedWork;
 
     return (
         <SectionProvider id="featured-work" paddingY="md" className="border-t border-line">
             <Heading className="section-heading mb-8 md:mb-12">Selected work</Heading>
             <div className="divide-y divide-line border-y border-line">
-                {selectedWork.map((project) => {
-                    const image = 'images' in project ? project.images[0] : { src: project.coverImage, alt: project.coverAlt };
-
-                    return (
-                        <article key={project.slug} className="grid items-center gap-6 py-7 md:grid-cols-2 md:gap-12 md:py-10">
-                            <figure className="project-plate overflow-hidden">
-                                <img src={image.src} alt={image.alt} loading="lazy" className="h-full w-full object-contain" />
-                            </figure>
-                            <div>
-                                <p className="eyebrow mb-3">{project.eyebrow}</p>
-                                <h3 className="font-brand text-4xl leading-none tracking-tight sm:text-5xl">{project.title}</h3>
-                                <p className="mt-4 leading-relaxed text-muted">{project.summary}</p>
-                                <p className="mt-3 text-sm leading-relaxed text-ink">{project.role}</p>
+                {projects.map((project) => (
+                    <article key={project.slug} className="grid items-center gap-6 py-7 md:grid-cols-2 md:gap-12 md:py-10">
+                        <figure className={`project-plate ${project.frameClassName}`}>
+                            <img src={project.image.src} alt={project.image.alt} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
+                        </figure>
+                        <div>
+                            <p className="eyebrow mb-3">{project.eyebrow}</p>
+                            <h3 className="font-brand text-4xl leading-none tracking-tight sm:text-5xl">{project.title}</h3>
+                            <p className="mt-4 leading-relaxed text-muted">{project.summary}</p>
+                            <p className="mt-3 text-sm leading-relaxed text-ink">{project.role}</p>
+                            {'externalUrl' in project && typeof project.externalUrl === 'string' ? (
+                                <a className="editorial-link mt-4" aria-label={`Visit ${project.title} store`} href={project.externalUrl} target="_blank" rel="noopener noreferrer">
+                                    Visit store <ArrowRight size={16} aria-hidden="true" />
+                                </a>
+                            ) : (
                                 <Link className="editorial-link mt-4" aria-label={`View ${project.title} case study`} to={`/works/${project.slug}`}>
                                     View case study <ArrowRight size={16} aria-hidden="true" />
                                 </Link>
-                            </div>
-                        </article>
-                    );
-                })}
+                            )}
+                        </div>
+                    </article>
+                ))}
             </div>
 
             {showArchive ? (
                 <section className="mt-16" aria-labelledby="project-archive-title">
                     <h2 id="project-archive-title" className="section-heading mb-7">Project archive</h2>
-                    <ul className="mb-10 divide-y divide-line border-y border-line">
-                        {archive.map((project) => (
-                            <li key={project.slug} className="grid gap-x-8 py-4 sm:grid-cols-[minmax(9rem,1fr)_3fr] sm:items-center">
-                                {project.external ? (
-                                    <a className="editorial-link" href={project.external} target="_blank" rel="noopener noreferrer">{project.title}</a>
-                                ) : (
-                                    <Link className="editorial-link" to={`/works/${project.slug}`}>{project.title}</Link>
-                                )}
-                                <p className="text-sm text-muted">{project.summary}</p>
-                            </li>
-                        ))}
-                    </ul>
                     <div className="grid gap-6 md:grid-cols-2">
                         {otherProjects.map((project, index) => (
                             <WorkCard key={project.slug} name={project.title} description={project.tagline}

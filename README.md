@@ -71,3 +71,10 @@ export default defineConfig([
   },
 ])
 ```
+
+## Portfolio assets
+
+- Keep browser assets in `public/assets/`. Use `identity/` for portraits, `branding/` for shared artwork, and `projects/<project>/` for project covers and their gallery, screenshots, or architecture subfolders.
+- Use descriptive lowercase kebab-case names. Prefer WebP for covers and lossless WebP or PNG for diagrams and screenshots with small text. Keep gallery and lightbox images at their original resolution.
+- Set project image paths in `src/data/projects.json` or `src/data/featuredWork.ts`, depending on which data owns the project. Keep externally shared paths working through `public/_redirects`.
+- Serve the current résumé from `public/resume.pdf`. Reserve `src/assets/` for files the application actually imports through Vite.

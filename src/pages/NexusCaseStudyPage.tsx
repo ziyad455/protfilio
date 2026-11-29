@@ -20,27 +20,27 @@ const performanceHighlights = [
 
 const nexusImages = {
     hero: {
-        src: '/assets/projects/nexus.png',
+        src: '/assets/projects/nexus-inclusion/screenshots/brand-illustration.webp',
         alt: 'Nexus Inclusion brand illustration showing a team collaborating around a laptop',
         caption: 'Nexus Inclusion builds digital accessibility solutions for organizations and their teams.',
     },
     newspaper: {
-        src: '/assets/projects/nexus_on_newspeapere.png',
+        src: '/assets/projects/nexus-inclusion/screenshots/newspaper-feature.webp',
         alt: 'Newspaper article featuring Nexus Inclusion and its work in digital accessibility',
         caption: 'Nexus Inclusion featured in the news for its work helping organizations improve digital accessibility and inclusion.',
     },
     seoBefore: {
-        src: '/assets/projects/sitechecker-befor.png',
+        src: '/assets/projects/nexus-inclusion/screenshots/seo-audit-before.webp',
         alt: 'Sitechecker audit before the technical SEO work, showing critical issues and a lower website score',
         caption: 'Initial Sitechecker audit baseline.',
     },
     seoAfter: {
-        src: '/assets/projects/sitechecker-after.png',
+        src: '/assets/projects/nexus-inclusion/screenshots/seo-audit-after.webp',
         alt: 'Sitechecker audit after the technical SEO work, showing zero critical issues and an improved website score',
         caption: 'Follow-up audit after template and system-level improvements.',
     },
     cms: {
-        src: '/assets/projects/cms.png',
+        src: '/assets/projects/nexus-inclusion/screenshots/cms-dashboard.webp',
         alt: 'Strapi administration dashboard showing recently edited and published Nexus content entries',
         caption: 'Strapi connected structured content to Astro components, SEO metadata, and the production website.',
     },

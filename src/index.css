@@ -186,12 +186,21 @@ h1, h2, h3, h4 { color: var(--ink); }
 }
 
 .project-plate {
+  position: relative;
+  overflow: hidden;
   display: grid;
   min-height: 12rem;
   aspect-ratio: 1.6;
   place-items: center;
   background: var(--surface);
   color: var(--accent);
+}
+
+.project-plate--sophia { background: #050c16; }
+
+.project-plate--doubtform {
+  min-height: 0;
+  aspect-ratio: 1200 / 630;
 }
 
 .project-plate svg { width: min(94%, 31rem); height: auto; }
