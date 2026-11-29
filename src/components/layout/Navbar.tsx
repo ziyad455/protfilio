@@ -43,15 +43,15 @@ export const Navbar = () => {
                     className={cn(
                         "flex items-center justify-between h-14 sm:h-15 site-container mx-auto px-4 sm:px-6 py-2.5 transition-all duration-300",
                         scrolled
-                            ? "bg-white/80 dark:bg-neutral-950/80 backdrop-blur-xl border-[0.5px] border-neutral-200/50 dark:border-neutral-700/50 rounded-2xl shadow-sm"
+                            ? "bg-page border-b border-line"
                             : "border-transparent border-[0.5px]"
                     )}
                 >
                     {/* Logo */}
                     <div className="flex-shrink-0 z-50">
                         <Link to="/" aria-label="Ziyad Tber — Home" className="h-10 text-base group relative z-30 flex items-center">
-                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-blue-600 dark:from-primary-light dark:to-blue-400 flex items-center justify-center text-white font-brand text-lg font-bold shadow-md">
-                                Z
+                            <div className="monogram" aria-hidden="true">
+                                ZT
                             </div>
                         </Link>
                     </div>
@@ -59,7 +59,7 @@ export const Navbar = () => {
                     {/* Mobile Menu Background Overlay */}
                     {mobileMenuOpen && (
                         <div
-                            className="fixed inset-0 z-20 w-screen h-screen bg-white/90 backdrop-blur-sm dark:bg-neutral-950/90 sm:hidden animate-fade-in"
+                            className="fixed inset-0 z-20 w-screen h-screen bg-page/90 sm:hidden animate-fade-in"
                             onClick={closeMobileMenu}
                         />
                     )}
@@ -71,17 +71,16 @@ export const Navbar = () => {
                             {/* Dark Mode Toggle (Mobile) */}
                             <button
                                 onClick={toggleTheme}
-                                className="flex items-center justify-center w-10 h-10 cursor-pointer rounded-full bg-gradient-to-b from-white to-[#edeefa] border-[0.5px] border-[#f3f3ff] dark:from-neutral-800 dark:to-neutral-600 dark:border-neutral-600 transition-transform duration-200 active:scale-95"
-                                aria-label="Toggle dark mode"
+                                className="flex h-10 min-w-10 items-center justify-center gap-2 px-2 text-accent hover:bg-surface"
+                                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
                             >
                                 <div
-                                    className="flex justify-center items-center w-6 h-6 relative overflow-hidden rounded-full bg-gradient-to-b from-[#85a6ff] to-[#2d6dc3] border-[0.5px] border-[#7fa1ff]"
-                                    style={{ boxShadow: '0px 2px 3px 0 rgba(55,52,209,0.21)' }}
+                                    className="grid size-6 place-items-center"
                                 >
                                     {theme === 'dark' ? (
-                                        <Moon className="text-white w-4 h-4" />
+                                        <Moon className="w-4 h-4" />
                                     ) : (
-                                        <Sun className="text-white w-4 h-4" />
+                                        <Sun className="w-4 h-4" />
                                     )}
                                 </div>
                             </button>
@@ -91,6 +90,8 @@ export const Navbar = () => {
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                                 className="flex items-center justify-center w-10 h-10 cursor-pointer transition-transform duration-200 active:scale-90"
                                 aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+                                aria-expanded={mobileMenuOpen}
+                                aria-controls="site-navigation"
                             >
                                 {mobileMenuOpen ? (
                                     <X className="w-6 h-6 text-neutral-600 dark:text-neutral-200" />
@@ -102,6 +103,7 @@ export const Navbar = () => {
 
                         {/* Menu Items */}
                         <div
+                            id="site-navigation"
                             className={cn(
                                 "fixed top-[68px] left-3 right-3 sm:top-0 sm:left-0 sm:right-0 z-40 flex-col items-center justify-start w-auto h-auto text-sm pt-6 pb-5 sm:py-0 sm:relative sm:flex-row sm:flex",
                                 mobileMenuOpen ? "flex" : "hidden sm:flex"
@@ -109,7 +111,7 @@ export const Navbar = () => {
                         >
                             {/* Mobile Menu Background Card */}
                             <div className="absolute inset-0 top-0 right-0 block w-full h-full sm:hidden">
-                                <div className="relative w-full h-full bg-white/95 border border-dashed border-neutral-300 dark:border-neutral-700 backdrop-blur-md rounded-2xl dark:bg-neutral-950/95 shadow-lg" />
+                                <div className="relative w-full h-full bg-page border border-line" />
                             </div>
 
                             {/* Menu Links */}
@@ -165,25 +167,24 @@ export const Navbar = () => {
                                 Resume <ExternalLink size={16} />
                             </Button>
 
-                            <span className="hidden sm:inline-block bg-[rgba(183,202,255,0.5)] mt-[20px] -translate-y-1/2 w-px h-[20px]" />
+                            <span className="hidden sm:inline-block bg-line mt-[20px] -translate-y-1/2 w-px h-[20px]" />
 
                             {/* Dark Mode Toggle (Desktop) */}
                             <button
                                 onClick={toggleTheme}
-                                className="relative flex items-center h-9 px-2 gap-1.5 font-medium cursor-pointer rounded-full bg-gradient-to-b from-white to-[#edf1fa] border-[0.5px] border-[#f3f5ff] dark:from-neutral-800 dark:to-neutral-600 dark:border-neutral-600 transition-all duration-200 hover:shadow-md hover:scale-105 active:scale-95 mx-1"
-                                aria-label="Toggle dark mode"
+                                className="flex h-10 min-w-10 items-center justify-center gap-2 px-2 text-accent hover:bg-surface"
+                                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
                             >
                                 <div
-                                    className="flex justify-center items-center flex-shrink-0 w-6 h-6 relative overflow-hidden rounded-full bg-gradient-to-b from-[#85a6ff] to-[#2d6dc3] border-[0.5px] border-[#7fa1ff]"
-                                    style={{ boxShadow: '0px 2px 3px 0 rgba(55,52,209,0.21)' }}
+                                    className="grid size-6 place-items-center"
                                 >
                                     {theme === 'dark' ? (
-                                        <Moon className="text-white w-4 h-4 transition duration-200" />
+                                        <Moon className="w-4 h-4 transition duration-200" />
                                     ) : (
-                                        <Sun className="text-white w-4 h-4 transition duration-200" />
+                                        <Sun className="w-4 h-4 transition duration-200" />
                                     )}
                                 </div>
-                                <span className="hidden sm:inline-block whitespace-nowrap text-sm text-[#6f6c8f] dark:text-neutral-400">
+                                <span className="hidden sm:inline-block whitespace-nowrap text-sm text-muted">
                                     {theme === 'dark' ? 'Dark' : 'Light'}
                                 </span>
                             </button>

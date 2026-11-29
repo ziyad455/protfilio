@@ -25,7 +25,7 @@ export const TamazightProjectPage = () => {
                         </div>
                     </div>
 
-                    <dl className="mt-12 flex flex-col gap-5 border-y border-primary/15 py-6 sm:flex-row sm:flex-wrap sm:gap-x-12">
+                    <dl className="mt-12 flex flex-col gap-5 border-y border-line py-6 sm:flex-row sm:flex-wrap sm:gap-x-12">
                         <div>
                             <dt className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">Context</dt>
                             <dd className="text-sm font-medium text-neutral-800 dark:text-neutral-100">Team project for the Google DeepMind Gemma 3n Hackathon</dd>
@@ -37,7 +37,7 @@ export const TamazightProjectPage = () => {
                     </dl>
                 </header>
 
-                <section className="border-t border-primary/15 py-20 md:py-28">
+                <section className="border-t border-line py-20 md:py-28">
                     <div className="max-w-3xl">
                         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-primary-light">Project context</p>
                         <h2 className="mb-5 font-brand text-4xl leading-tight text-neutral-900 dark:text-white sm:text-5xl">Multilingual AI for emergency communication</h2>
@@ -47,15 +47,15 @@ export const TamazightProjectPage = () => {
                     </div>
                 </section>
 
-                <section className="border-t border-primary/15 py-20 md:py-28">
+                <section className="border-t border-line py-20 md:py-28">
                     <div className="grid items-start gap-10 lg:grid-cols-[0.46fr_0.54fr] lg:gap-16">
                         <ImageLightbox image={kaggleImage} />
 
                         <div>
                             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-primary-light">My contribution</p>
-                            <h2 className="mb-5 font-brand text-4xl leading-tight text-neutral-900 dark:text-white sm:text-5xl">AI/ML development and research within a senior-led team</h2>
+                            <h2 className="mb-5 font-brand text-4xl leading-tight text-neutral-900 dark:text-white sm:text-5xl">Research and application development</h2>
                             <p className="mb-7 text-base leading-8 text-neutral-600 dark:text-neutral-300 sm:text-lg">
-                                I contributed under the guidance of a senior AI/ML engineer, working across experimentation, application integration, and technical research. The team-level achievements are presented separately from the areas I personally worked on.
+                                Working with an experienced AI engineer gave me a chance to see how fine-tuning decisions feed into a real application. I researched approaches and helped translate those experiments into work on the mobile app.
                             </p>
                             <ul className="space-y-4" aria-label="Personal contribution areas">
                                 {tamazightProject.contributionAreas.map((area) => (
@@ -69,7 +69,7 @@ export const TamazightProjectPage = () => {
                     </div>
                 </section>
 
-                <section className="border-t border-primary/15 py-20 md:py-28">
+                <section className="border-t border-line py-20 md:py-28">
                     <div className="grid items-start gap-10 lg:grid-cols-[0.54fr_0.46fr] lg:gap-16">
                         <div>
                             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-primary-light">Engineering depth</p>
@@ -83,7 +83,7 @@ export const TamazightProjectPage = () => {
                     </div>
                 </section>
 
-                <section className="border-t border-primary/15 py-20 md:py-28">
+                <section className="border-t border-line py-20 md:py-28">
                     <div className="mb-10 max-w-3xl">
                         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-primary-light">Technologies</p>
                         <h2 className="mb-5 font-brand text-4xl leading-tight text-neutral-900 dark:text-white sm:text-5xl">Research and application stack</h2>
@@ -91,16 +91,19 @@ export const TamazightProjectPage = () => {
                     </div>
 
                     <div className="flex flex-wrap gap-3">
-                        <a href={tamazightProject.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                        <a href={tamazightProject.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-accent-ink transition-all hover:-translate-y-0.5 hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                             <Github size={16} aria-hidden="true" /> GitHub
                         </a>
                         <a href={tamazightProject.links.kaggle} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-primary/25 px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-primary-light">
-                            <ExternalLink size={16} aria-hidden="true" /> Kaggle Hackathon
+                            <ExternalLink size={16} aria-hidden="true" /> Team write-up profile
+                        </a>
+                        <a href={tamazightProject.links.models} target="_blank" rel="noopener noreferrer" className="editorial-link">
+                            Models and datasets <ExternalLink size={16} aria-hidden="true" />
                         </a>
                     </div>
                 </section>
 
-                <footer className="border-t border-primary/15 py-12">
+                <footer className="border-t border-line py-12">
                     <Link to="/works" className="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary-strong dark:text-primary-light">
                         <ArrowLeft size={17} aria-hidden="true" /> Main Projects
                     </Link>

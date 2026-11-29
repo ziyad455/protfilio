@@ -28,23 +28,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref
     ) => {
         const baseStyles =
-            'inline-flex items-center justify-center rounded-xl font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 overflow-hidden relative cursor-pointer transition-all duration-300 ease-in-out hover:-translate-y-[2px] active:translate-y-[0px] active:scale-[0.98]';
+            'inline-flex items-center justify-center rounded-sm font-medium disabled:pointer-events-none disabled:opacity-50 overflow-hidden relative cursor-pointer transition-all duration-300 ease-in-out hover:-translate-y-[2px] active:translate-y-[0px] active:scale-[0.98]';
 
         const variants = {
-            primary:
-                'bg-[var(--color-btn-primary)] text-white hover:bg-[var(--color-btn-primary-hover)] dark:bg-[var(--color-btn-primary-dark)] dark:hover:bg-[var(--color-btn-primary-dark-hover)] shadow-[0px_2px_3px_0_rgba(0,0,0,0.1)] hover:shadow-[0px_6px_9px_0_rgba(61,99,171,0.15)] dark:hover:shadow-[0px_6px_9px_0_rgba(0,0,0,0.2)]',
-            secondary:
-                'bg-[var(--color-primary-bg-light)] text-[var(--color-primary)] hover:bg-[var(--color-primary-bg)] dark:text-[var(--color-primary-lighter)] hover:shadow-md',
-            outline:
-                'border-2 border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white dark:border-[var(--color-primary-dark)] dark:text-[var(--color-primary-lighter)] dark:hover:bg-[var(--color-primary-dark)] dark:hover:text-white hover:shadow-md',
-            ghost:
-                'hover:bg-[var(--color-neutral-100)] dark:hover:bg-[var(--color-neutral-800)] text-[var(--color-text-secondary)] dark:text-[var(--color-text-secondary-dark)] hover:-translate-y-0', // Override translate for ghost button
+            primary: 'bg-accent text-accent-ink hover:bg-primary-strong',
+            secondary: 'bg-surface text-ink hover:text-accent',
+            outline: 'border border-line text-accent hover:border-accent',
+            ghost: 'text-muted hover:bg-surface hover:text-ink',
         };
 
         const sizes = {
             sm: 'h-9 px-4 text-sm',
             md: 'h-11 px-6 text-base',
-            lg: 'h-14 px-8 text-lg rounded-2xl',
+            lg: 'h-14 px-8 text-lg',
             icon: 'h-11 w-11 p-2',
         };
 

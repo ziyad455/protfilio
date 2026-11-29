@@ -1,32 +1,12 @@
 {
-    "title": "About Me",
-    "content": "Full-stack Software Engineer with professional production experience across frontend, backend, and CMS-integrated web platforms. Builds with React, TypeScript, Node.js, Python, and PostgreSQL — designing REST APIs, resolving accessibility and performance issues, and shipping features end-to-end. Increasingly focused on business automation and AI-agent systems, using tools like Mastra and n8n to connect APIs and streamline operational workflows.",
-    "skills": [
-        "TypeScript",
-        "JavaScript",
-        "Python",
-        "React",
-        "Astro",
-        "Tailwind CSS",
-        "HTML5",
-        "CSS3",
-        "Node.js",
-        "Express.js",
-        "FastAPI",
-        "PostgreSQL",
-        "Prisma",
-        "REST APIs",
-        "Mastra",
-        "n8n",
-        "AI Agents",
-        "LLM Integration",
-        "Workflow Automation",
-        "Git",
-        "Docker",
-        "Accessibility",
-        "WCAG",
-        "Web Performance",
-        "Technical SEO",
-        "Debugging & Testing"
+    "title": "About me",
+    "content": "I came to software through mathematics and physics. What kept me here was the chance to follow a question all the way through, from how data is stored to what someone sees on screen. Lately I’ve been working on how AI agents can use the right business context and fit into workflows people can still steer.",
+    "experience": "At INVENEO, I contributed to Nexus Inclusion across accessibility, frontend performance, technical SEO, and CMS integration. Earlier, I worked in automation development.",
+    "outsideWork": "Away from the screen, I play chess and read literature and philosophy. I like having a few places in my life where I can sit with a difficult position or an unfamiliar point of view.",
+    "domains": [
+        { "name": "Frontend", "tools": "TypeScript, JavaScript, React, accessibility" },
+        { "name": "Backend", "tools": "Node.js, APIs, authentication" },
+        { "name": "Data", "tools": "PostgreSQL, relational design, data isolation" },
+        { "name": "AI automation", "tools": "AI agents, Mastra, workflow automation" }
     ]
 }

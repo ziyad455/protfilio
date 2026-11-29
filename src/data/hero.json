@@ -1,10 +1,9 @@
 {
-    "greeting": "Hey, I'm ",
-    "name": "Ziyad",
-    "description": "A Full-Stack Automation Developer from Marrakech, Morocco. I build thoughtful digital products across frontend engineering, accessibility, performance, technical SEO, and CMS-driven platforms.",
-    "resumeLink": "/resume.pdf",
-    "roles": [
-        "Full-Stack Automation Developer"
-    ],
-    "profileImage": "/assets/hero/profile.jpg"
+    "name": "Ziyad Tber",
+    "title": "Full-Stack & AI Automation Engineer",
+    "description": "I build web applications and AI workflows that connect the tools people already use. I like tracing a problem from what someone sees on screen to the systems that make it work.",
+    "position": "Full-Stack Engineer",
+    "employer": "King Call",
+    "location": "Marrakech, Morocco",
+    "profileImage": "/assets/hero/ziyad-tber.webp"
 }

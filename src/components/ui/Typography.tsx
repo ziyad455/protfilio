@@ -35,16 +35,16 @@ export const Typography = forwardRef<HTMLElement, TypographyProps>(
 
         const variants = {
             h1: 'text-5xl md:text-7xl font-brand mb-6',
-            h2: 'text-4xl md:text-5xl font-brand mb-4 text-[var(--color-text-primary)] dark:text-[var(--color-text-primary-dark)]',
-            h3: 'text-2xl md:text-3xl font-brand mb-3 text-[var(--color-text-primary)] dark:text-[var(--color-text-primary-dark)]',
-            h4: 'text-xl md:text-2xl font-bold mb-2 text-[var(--color-text-primary)] dark:text-[var(--color-text-primary-dark)]',
-            p: 'text-base md:text-lg mb-4 text-[var(--color-text-secondary)] dark:text-[var(--color-text-secondary-dark)] leading-relaxed',
-            lead: 'text-xl md:text-2xl mb-6 text-[var(--color-text-secondary)] dark:text-[var(--color-text-secondary-dark)] font-medium leading-relaxed',
-            caption: 'text-sm text-[var(--color-text-tertiary)] dark:text-[var(--color-text-tertiary-dark)]',
+            h2: 'text-4xl md:text-5xl font-brand mb-4 text-ink',
+            h3: 'text-2xl md:text-3xl font-brand mb-3 text-ink',
+            h4: 'text-xl md:text-2xl font-bold mb-2 text-ink',
+            p: 'text-base md:text-lg mb-4 text-muted leading-relaxed',
+            lead: 'text-xl md:text-2xl mb-6 text-muted font-medium leading-relaxed',
+            caption: 'text-sm text-muted',
         };
 
         const gradientClasses = gradient
-            ? 'gradient-title dark:gradient-title-light w-fit'
+            ? 'text-accent w-fit'
             : '';
 
         const combinedClassName = cn(

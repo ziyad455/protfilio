@@ -50,27 +50,20 @@ export const WorkDetailPage = () => {
                     )}
                 </div>
 
-                {/* Action buttons */}
-                <div className="flex flex-wrap gap-3 mb-12" data-aos="fade-up-sm" data-aos-delay="150">
-                    {project.liveUrl ? (
-                        <Button as="a" href={project.liveUrl} target="_blank" rel="noopener noreferrer" variant="primary">
-                            {('liveUrlLabel' in project && project.liveUrlLabel) || 'Live Demo'} <ExternalLink size={16} className="ml-2" />
-                        </Button>
-                    ) : (
-                        <Button variant="primary" disabled className="opacity-50 cursor-not-allowed pointer-events-none">
-                            {('liveUrlLabel' in project && project.liveUrlLabel) || 'Live Demo'} <ExternalLink size={16} className="ml-2" />
-                        </Button>
-                    )}
-                    {project.githubUrl ? (
-                        <Button as="a" href={project.githubUrl} target="_blank" rel="noopener noreferrer" variant="outline">
-                            <Github size={16} className="mr-2" /> Source Code
-                        </Button>
-                    ) : (
-                        <Button variant="outline" disabled className="opacity-50 cursor-not-allowed pointer-events-none">
-                            <Github size={16} className="mr-2" /> Source Code
-                        </Button>
-                    )}
-                </div>
+                {(project.liveUrl || project.githubUrl) && (
+                    <div className="mb-12 flex flex-wrap gap-3" data-aos="fade-up-sm" data-aos-delay="150">
+                        {project.liveUrl && (
+                            <Button as="a" href={project.liveUrl} target="_blank" rel="noopener noreferrer" variant="primary">
+                                {('liveUrlLabel' in project && project.liveUrlLabel) || 'Live Demo'} <ExternalLink size={16} className="ml-2" aria-hidden="true" />
+                            </Button>
+                        )}
+                        {project.githubUrl && (
+                            <Button as="a" href={project.githubUrl} target="_blank" rel="noopener noreferrer" variant="outline">
+                                <Github size={16} className="mr-2" aria-hidden="true" /> Source Code
+                            </Button>
+                        )}
+                    </div>
+                )}
 
                 {/* Cover image */}
                 {project.coverImage && (
@@ -93,7 +86,7 @@ export const WorkDetailPage = () => {
                             {project.techStack.map((tech) => (
                                 <span
                                     key={tech}
-                                    className="px-4 py-2 rounded-xl bg-gradient-to-b from-[#f7f8f0] to-[#f1f2f9] dark:from-gray-900 dark:to-gray-800 border border-gray-200/50 dark:border-gray-700/50 text-neutral-700 dark:text-neutral-200 font-medium text-sm"
+                                    className="px-4 py-2 rounded-xl bg-surface border border-line text-neutral-700 dark:text-neutral-200 font-medium text-sm"
                                 >
                                     {tech}
                                 </span>

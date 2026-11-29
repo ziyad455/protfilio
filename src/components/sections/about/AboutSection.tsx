@@ -1,59 +1,29 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { SectionProvider } from '../../ui/SectionProvider';
-import { Typography } from '../../ui/Typography';
 import aboutData from '../../../data/about.json';
 
-export const AboutSection = () => {
-    return (
-        <SectionProvider id="about" className="py-24 border-t border-dashed border-gray-200 dark:border-neutral-800">
-            <div className="w-full">
-                <header
-                    className="mb-10 w-full"
-                    data-aos="fade-up-sm"
-                    data-aos-duration="600"
-                    data-aos-once="true"
-                >
-                    <Typography variant="h2" className="text-3xl lg:text-4xl">
-                        {aboutData.title}
-                    </Typography>
-                </header>
-
-                <div className="w-full max-w-5xl">
-                    <Typography
-                        variant="lead"
-                        className="mb-12 whitespace-pre-line"
-                        data-aos="fade-up-sm"
-                        data-aos-delay="100"
-                        data-aos-once="true"
-                    >
-                        {aboutData.content}
-                    </Typography>
-
-                    <div
-                        className="w-full border-t border-dashed border-gray-200 dark:border-neutral-800 pt-12"
-                        data-aos="fade-up-sm"
-                        data-aos-delay="200"
-                        data-aos-once="true"
-                    >
-                        <Typography variant="h3" className="mb-6 text-xl">
-                            Expertise & Skills
-                        </Typography>
-
-                        <div className="flex flex-wrap gap-3">
-                            {aboutData.skills.map((skill, index) => (
-                                <div
-                                    key={skill}
-                                    className="px-4 py-2 rounded-xl bg-gradient-to-b from-[#f7f8f0] to-[#f1f2f9] dark:from-gray-900 dark:to-gray-800 border border-gray-200/50 dark:border-gray-700/50 text-neutral-700 dark:text-neutral-200 font-medium text-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-                                    data-aos="zoom-in"
-                                    data-aos-delay={200 + (index * 50)}
-                                    data-aos-once="true"
-                                >
-                                    {skill}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
+export const AboutSection = () => (
+    <SectionProvider id="about" paddingY="md" className="border-t border-line">
+        <div className="grid gap-9 md:grid-cols-[1.15fr_1fr] lg:gap-20">
+            <div>
+                <h2 className="section-heading">{aboutData.title}</h2>
+                <p className="mt-5 max-w-[58ch] leading-relaxed text-muted">{aboutData.content}</p>
+                <p className="mt-4 max-w-[58ch] leading-relaxed text-muted">{aboutData.experience}</p>
+                <Link className="editorial-link mt-4" to="/works/nexus-inclusion">Nexus Inclusion case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
             </div>
-        </SectionProvider>
-    );
-};
+            <div>
+                <h3 className="eyebrow mb-4">Engineering practice</h3>
+                <dl className="grid grid-cols-2 gap-x-5">
+                    {aboutData.domains.map(({ name, tools }) => (
+                        <div key={name} className="border-t border-line py-4">
+                            <dt className="font-medium text-ink">{name}</dt>
+                            <dd className="mt-1 text-sm leading-relaxed text-muted">{tools}</dd>
+                        </div>
+                    ))}
+                </dl>
+                <p className="personal-note mt-5 max-w-[50ch] border-t border-line pt-5 font-brand text-2xl leading-snug text-ink">{aboutData.outsideWork}</p>
+            </div>
+        </div>
+    </SectionProvider>
+);

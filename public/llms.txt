@@ -1,13 +1,14 @@
 # Ziyad Tber
 
-> Portfolio of Ziyad Tber, a software engineer in Marrakech, Morocco.
+> Portfolio of Ziyad Tber, a Full-Stack & AI Automation Engineer in Marrakech, Morocco.
 
-Ziyad works across frontend engineering, accessibility, performance, technical SEO, and CMS-driven platforms.
+Ziyad is a Full-Stack Engineer at King Call. He previously contributed to Nexus Inclusion at INVENEO.
 
 ## Main pages
 
 - [Portfolio](https://ziyadtber.netlify.app/): Profile, skills, and selected work.
 - [Projects](https://ziyadtber.netlify.app/works): Main and additional engineering projects.
+- [WhatsApp AI Automation Platform](https://ziyadtber.netlify.app/works/whatsapp-automation-platform): An independent multi-tenant project in active development.
 - [Nexus Inclusion](https://ziyadtber.netlify.app/works/nexus-inclusion): Professional accessibility, technical SEO, frontend, and CMS work.
 - [Tamazight MultiLingo](https://ziyadtber.netlify.app/works/tamazight-multilingo): AI-powered multilingual translation project.
 - [Sophia](https://ziyadtber.netlify.app/works/sophia): Philosophy reading companion in active MVP development.

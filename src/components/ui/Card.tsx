@@ -22,7 +22,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         ref
     ) => {
         const baseStyles =
-            'rounded-3xl bg-[var(--color-bg-secondary)] dark:bg-[var(--color-bg-secondary-dark)] border border-[var(--color-neutral-200)] dark:border-[var(--color-neutral-800)] overflow-hidden transition-all duration-300';
+            'rounded-3xl bg-surface border border-line overflow-hidden transition-all duration-300';
 
         const hoverStyles = hoverEffect
             ? 'hover:shadow-xl dark:hover:shadow-2xl dark:hover:shadow-black/50 hover:-translate-y-1'

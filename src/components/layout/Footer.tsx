@@ -14,17 +14,17 @@ export const Footer = () => {
     }, []);
 
     const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     };
 
     return (
         <>
-            <footer className="text-gray-700 border-t mt-20 md:mt-48 border-dashed border-primary/15 dark:border-primary-dark/15 border-[.75px]">
+            <footer className="text-gray-700 border-t mt-20 md:mt-24 border-line">
                 <div className="container flex flex-col items-center py-8 mx-auto px-7 max-w-7xl sm:flex-row">
                     {/* Logo */}
                     <Link to="/" aria-label="Ziyad Tber — Home" className="flex items-center">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-blue-600 dark:from-primary-light dark:to-blue-400 flex items-center justify-center text-white font-brand text-lg font-bold shadow-md">
-                            Z
+                        <div className="monogram" aria-hidden="true">
+                            ZT
                         </div>
                     </Link>
 
@@ -68,7 +68,7 @@ export const Footer = () => {
                         </a>
                         {/* WhatsApp */}
                         <a
-                            href="https://wa.me/21267439353"
+                            href="https://wa.me/212767439353"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-neutral-500 dark:text-neutral-300 hover:text-primary dark:hover:text-primary-light transition-colors duration-300"
@@ -84,9 +84,10 @@ export const Footer = () => {
             {/* Back to Top Button */}
             <button
                 onClick={scrollToTop}
-                className={`fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-primary/90 dark:bg-primary-light/90 text-white dark:text-neutral-900 flex items-center justify-center shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:shadow-xl cursor-pointer ${showBackToTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+                className={`fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-accent text-accent-ink flex items-center justify-center  transition-all duration-300 hover:scale-110  cursor-pointer ${showBackToTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
                     }`}
                 aria-label="Back to top"
+                tabIndex={showBackToTop ? 0 : -1}
             >
                 <ArrowUp size={20} />
             </button>

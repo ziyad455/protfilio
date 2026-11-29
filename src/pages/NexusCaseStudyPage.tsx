@@ -57,7 +57,7 @@ export const NexusCaseStudyPage = () => {
 
                     <div className="grid items-center gap-10 lg:grid-cols-[0.58fr_0.42fr] lg:gap-16">
                         <div>
-                            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-primary-light">Professional production work</p>
+                            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-primary-light">Previous work at INVENEO</p>
                             <h1 className="mb-7 font-brand text-6xl leading-[0.95] text-neutral-900 dark:text-white sm:text-7xl lg:text-8xl">
                                 {nexusProject.title}
                             </h1>
@@ -68,7 +68,7 @@ export const NexusCaseStudyPage = () => {
                                 href={nexusProject.externalUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="mt-7 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                                className="mt-7 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-accent-ink transition-all hover:-translate-y-0.5 hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                             >
                                 Visit Nexus Inclusion <ExternalLink size={16} aria-hidden="true" />
                             </a>
@@ -77,7 +77,7 @@ export const NexusCaseStudyPage = () => {
                         <ImageLightbox image={nexusImages.hero} />
                     </div>
 
-                    <dl className="mt-10 flex flex-col gap-5 border-y border-primary/15 py-6 sm:flex-row sm:flex-wrap sm:gap-x-12">
+                    <dl className="mt-10 flex flex-col gap-5 border-y border-line py-6 sm:flex-row sm:flex-wrap sm:gap-x-12">
                         {[
                             ['Role', 'Software Engineer'],
                             ['Technologies', 'Astro, TypeScript, SCSS, Strapi'],
@@ -176,7 +176,7 @@ export const NexusCaseStudyPage = () => {
                     </div>
                 </CaseStudySection>
 
-                <footer className="border-t border-primary/15 py-12">
+                <footer className="border-t border-line py-12">
                     <Link to="/works" className="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary-strong dark:text-primary-light">
                         <ArrowLeft size={17} aria-hidden="true" /> Main Projects
                     </Link>

@@ -138,7 +138,7 @@ export const WorkCard = ({
     return (
         <article
             className={cn(
-                "group relative overflow-hidden transition-all duration-500 mb-8 bg-white/85 p-5 dark:bg-bg-secondary-dark border-[.75px] border-solid border-primary/15 rounded-2xl backdrop-blur-sm",
+                "group relative overflow-hidden transition-all duration-500 mb-8 bg-surface p-5  border-[.75px] border-solid border-line rounded-2xl ",
                 layout === 'featured' ? "" : ""
             )}
             data-aos="fade-up"
@@ -180,7 +180,7 @@ export const WorkCard = ({
 
                 {/* Link button shown on hover */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
-                    <div className="flex items-center justify-center w-14 h-14 rounded-full bg-white/95 backdrop-blur-sm shadow-lg transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 group-hover:scale-110">
+                    <div className="flex items-center justify-center w-14 h-14 rounded-full bg-white/95  shadow-lg transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 group-hover:scale-110">
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="20"

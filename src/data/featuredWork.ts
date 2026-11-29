@@ -29,6 +29,7 @@ export interface TamazightFeaturedProject {
     links: {
         github: string;
         kaggle: string;
+        models: string;
     };
 }
 
@@ -49,12 +50,12 @@ export interface SophiaFeaturedProject {
 
 export const whatsappAutomationProject: FeaturedProject = {
     slug: 'whatsapp-automation-platform',
-    title: 'WhatsApp Automation Platform',
+    title: 'WhatsApp AI Automation Platform',
     eyebrow: 'Active development',
-    role: 'Business-aware customer service and follow-up automation.',
-    summary: 'A WhatsApp automation platform that answers customers using current business information and keeps conversations, leads, human handoffs, follow-ups, and customer history organized.',
+    role: 'Independent full-stack and AI automation project.',
+    summary: 'A multi-tenant platform that routes WhatsApp messages to a Mastra agent. A verified webhook identifies the business before the agent can access its records and authorized tools. Staff can take over conversations that need a person.',
     outcomeSummary: 'Built to automate repetitive conversations while keeping employees in control when a customer needs human attention.',
-    coverImage: '/assets/projects/whatsapp-automation-platform-cover.webp',
+    coverImage: '/assets/projects/whatsapp-automation-platform-cover.png',
     coverAlt: 'Multi-tenant business automation diagram showing three businesses connected to a shared AI agent, customer conversations, and a dashboard',
     areas: [
         'Grounded Customer Answers',
@@ -71,7 +72,7 @@ export const featuredProjects: FeaturedProject[] = [
         title: 'Nexus Inclusion',
         eyebrow: 'Professional production work',
         role: 'Software engineering across accessibility, technical SEO, frontend quality, and CMS-integrated delivery.',
-        summary: 'During my time at Inveneo, I worked on Nexus Inclusion, an Irish company focused on digital accessibility. I contributed to their platform across accessibility engineering, frontend quality and performance, technical SEO, and CMS development.',
+        summary: 'During my time at INVENEO, I worked on Nexus Inclusion, an Irish company focused on digital accessibility. I contributed to their platform across accessibility engineering, frontend quality and performance, technical SEO, and CMS development.',
         outcomeSummary: 'The case-study system is ready for verified production evidence, before-and-after comparisons, and measurable outcomes.',
         coverImage: '/assets/projects/project-3-cover.png',
         coverAlt: 'Nexus Inclusion website interface with accessibility and inclusion messaging',
@@ -92,12 +93,12 @@ export const nexusProject = featuredProjects[0];
 export const tamazightProject: TamazightFeaturedProject = {
     slug: 'tamazight-multilingo',
     title: 'Tamazight MultiLingo',
-    eyebrow: 'Google DeepMind Gemma 3n Hackathon',
-    summary: 'An AI-powered multilingual translation application focused on Tamazight, connecting model experimentation with a React Native product and offline/online data architecture.',
-    role: 'AI/ML developer and researcher, contributing under the guidance of a senior AI/ML engineer.',
+    eyebrow: 'Gemma 3n Impact Challenge · Final phase',
+    summary: 'Our team explored mobile translation between Tamazight, Arabic, French, and English, with offline access in mind. The project reached the final phase of the Google DeepMind Gemma 3n Impact Challenge.',
+    role: 'I researched AI approaches, helped build the app, and gained hands-on experience with model fine-tuning alongside an experienced AI engineer.',
     teamScope: 'The wider team project explored Gemma 3n fine-tuning, multilingual datasets, model integration, Tifinagh input, and deployment constraints for emergency-response translation.',
     contributionAreas: [
-        'Fine-tuning, dataset, and LoRA experimentation',
+        'Hands-on exposure to model fine-tuning and LoRA',
         'Prompt, context, and AI model integration work',
         'Mobile application development and technical research',
     ],
@@ -121,7 +122,8 @@ export const tamazightProject: TamazightFeaturedProject = {
     ],
     links: {
         github: 'https://github.com/mindful-ai-dude/v3.6-Tamazight_MultiLingo_App',
-        kaggle: 'https://www.kaggle.com/competitions/google-gemma-3n-hackathon',
+        kaggle: 'https://www.kaggle.com/gregorykennedy',
+        models: 'https://huggingface.co/tamazightdev',
     },
 };
 

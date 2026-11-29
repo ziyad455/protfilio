@@ -11,7 +11,7 @@ interface EditorialSectionProps {
 }
 
 const EditorialSection = ({ eyebrow, title, children }: EditorialSectionProps) => (
-    <section className="border-t border-primary/15 py-20 md:py-28">
+    <section className="border-t border-line py-20 md:py-28">
         <header className="mb-10 max-w-3xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-primary-light">{eyebrow}</p>
             <h2 className="font-brand text-4xl leading-tight text-neutral-900 dark:text-white sm:text-5xl">{title}</h2>
@@ -50,7 +50,7 @@ export const SophiaProjectPage = () => {
                         </div>
                     </div>
 
-                    <dl className="mt-12 flex flex-col gap-5 border-y border-primary/15 py-6 sm:flex-row sm:flex-wrap sm:gap-x-12">
+                    <dl className="mt-12 flex flex-col gap-5 border-y border-line py-6 sm:flex-row sm:flex-wrap sm:gap-x-12">
                         {[
                             ['Status', sophiaProject.status],
                             ['Role', sophiaProject.role],
@@ -92,7 +92,7 @@ export const SophiaProjectPage = () => {
                     <p className="mb-8 max-w-3xl text-base leading-8 text-neutral-600 dark:text-neutral-300">
                         The original PDF remains the authoritative visual source. Sophia streams it through a protected reader while the backend separately extracts a stable structure for navigation, citations, search, future AI context, and future semantic retrieval.
                     </p>
-                    <div className="grid gap-8 border-y border-primary/15 py-8 md:grid-cols-2">
+                    <div className="grid gap-8 border-y border-line py-8 md:grid-cols-2">
                         <div>
                             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary dark:text-primary-light">Reading path</p>
                             <p className="font-brand text-2xl text-neutral-900 dark:text-white">Original PDF → Protected Reader</p>
@@ -147,7 +147,7 @@ export const SophiaProjectPage = () => {
                     </dl>
                 </EditorialSection>
 
-                <footer className="border-t border-primary/15 py-12">
+                <footer className="border-t border-line py-12">
                     <Link to="/works" className="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary-strong dark:text-primary-light">
                         <ArrowLeft size={17} aria-hidden="true" /> Main Projects
                     </Link>

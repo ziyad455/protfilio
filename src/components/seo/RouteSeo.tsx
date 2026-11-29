@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import heroData from '../../data/hero.json';
 import projectsData from '../../data/projects.json';
 import { nexusProject, sophiaProject, tamazightProject } from '../../data/featuredWork';
 
 const SITE_URL = 'https://ziyadtber.netlify.app';
-const DEFAULT_IMAGE = `${SITE_URL}/assets/hero/profile.jpg`;
-const DEFAULT_DESCRIPTION = 'Ziyad Tber is a software engineer in Marrakech, Morocco, focused on frontend engineering, accessibility, performance, technical SEO, and CMS platforms.';
+const DEFAULT_IMAGE = `${SITE_URL}${heroData.profileImage}`;
+const DEFAULT_DESCRIPTION = 'Ziyad Tber is a Full-Stack & AI Automation Engineer in Marrakech and a Full-Stack Engineer at King Call. Explore his software and applied AI projects.';
 
 interface SeoData {
     title: string;
@@ -17,13 +18,13 @@ interface SeoData {
 
 const staticRoutes: Record<string, SeoData> = {
     '/': {
-        title: 'Ziyad Tber | Software Engineer',
+        title: `${heroData.name} | ${heroData.title}`,
         description: DEFAULT_DESCRIPTION,
         schemaType: 'ProfilePage',
     },
     '/works': {
         title: 'Software Engineering Projects | Ziyad Tber',
-        description: 'Explore Ziyad Tber’s professional and independent work across accessibility, technical SEO, frontend engineering, AI, and full-stack development.',
+        description: 'Explore Ziyad Tber’s full-stack and AI automation work, including his WhatsApp AI Automation Platform and the team project Tamazight MultiLingo.',
         schemaType: 'CollectionPage',
     },
     '/works/nexus-inclusion': {
@@ -90,7 +91,8 @@ const createSchema = (data: SeoData, canonicalUrl: string, image: string) => {
         name: 'Ziyad Tber',
         url: `${SITE_URL}/`,
         image: DEFAULT_IMAGE,
-        jobTitle: 'Software Engineer',
+        jobTitle: heroData.title,
+        worksFor: { '@type': 'Organization', name: heroData.employer },
         homeLocation: { '@type': 'Place', name: 'Marrakech, Morocco' },
         sameAs: ['https://github.com/ziyad455', 'https://www.linkedin.com/in/ziyad-tber/'],
     };
